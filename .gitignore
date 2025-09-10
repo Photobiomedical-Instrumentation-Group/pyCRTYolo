@@ -87,4 +87,13 @@ env/
 # Ignore all .mp4 video files
 *.mp4
 
+# Files generated during processing
+*.md
+*.xlsx
 SaveRois/
+VideoFrame/
+VideosYoloDetect/
+*.txt
+
+# Exceptions
+!requirements.txt
