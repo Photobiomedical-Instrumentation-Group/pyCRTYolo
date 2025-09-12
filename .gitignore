@@ -94,6 +94,9 @@ SaveRois/
 VideoFrame/
 VideosYoloDetect/
 *.txt
+pyCRTYolo-env/
+yolov5/
+*.log
 
 # Exceptions
 !requirements.txt

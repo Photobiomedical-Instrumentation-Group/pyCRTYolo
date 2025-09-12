@@ -12,5 +12,6 @@ decord==0.6.0
 pyCRT-dev
 pyCRT==0.0.0; python_version < "0"
 openpyxl==3.1.5
+tomli_w
 
 setuptools<81
