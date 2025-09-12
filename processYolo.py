@@ -4,20 +4,21 @@ from decord import cpu
 import cv2 as cv
 import numpy as np
 import torch
-import os
 import logging
-
-# ignore that pkg_resources deprecation warning
 import warnings
+from logConfig import setupLogger
+from pathlib import Path
+
 warnings.filterwarnings(
     "ignore", message="pkg_resources is deprecated.*", category=UserWarning
 )
-
-# silence the Ultralytics banner and INFO logs
 logging.getLogger("ultralytics").setLevel(logging.ERROR)
-
 model: Any = torch.hub.load(
     "ultralytics/yolov5", "custom", path="finger.pt", verbose=False
+)
+
+logger = setupLogger(
+    "loggingConfig.toml", "messages.log", "fileAndStdout", "DEBUG"
 )
 
 
@@ -65,38 +66,29 @@ def hasSkinImage(videoPath: str) -> bool:
     """
     hasSkin: bool = False
     cap = cv.VideoCapture(videoPath)
-
     while True:
         ret, frame_bgr = cap.read()
         if not ret:
             break
-
         hsvImage = cv.cvtColor(frame_bgr, cv.COLOR_BGR2HSV)
         lowerHsv = np.array([0, 20, 80], dtype="uint8")
         upperHsv = np.array([255, 255, 255], dtype="uint8")
         hsvMask = cv.inRange(hsvImage, lowerHsv, upperHsv)
-
         ycrcbImage = cv.cvtColor(frame_bgr, cv.COLOR_BGR2YCrCb)
         lowerYcrcb = np.array([0, 136, 0], dtype="uint8")
         upperYcrcb = np.array([255, 173, 127], dtype="uint8")
         ycrcbMask = cv.inRange(ycrcbImage, lowerYcrcb, upperYcrcb)
-
         combinedMask = cv.bitwise_and(hsvMask, ycrcbMask)
-
         if np.count_nonzero(combinedMask) > 0:
             hasSkin = True
         else:
             hasSkin = False
-
     cap.release()
     return hasSkin
 
 
 def processDetectFinger(
-    inputVideo: str,
-    outputVideo: str,
-    roiFile: str,
-    confidenceThreshold: float,
+    inputVideo: str, outputVideo: str, roiFile: str, confidenceThreshold: float
 ) -> None:
     """
     Run finger detection on a video, draw detections, write an output video,
@@ -122,9 +114,8 @@ def processDetectFinger(
         file of ROI tuples.
     """
     if not hasSkinImage(inputVideo):
-        print("No skin images found. Add another video")
+        logger.error("No skin images found. Add another video")
         return
-
     vr: decord.VideoReader = decord.VideoReader(inputVideo, ctx=cpu(0))
     writer = cv.VideoWriter(
         outputVideo,
@@ -132,23 +123,19 @@ def processDetectFinger(
         vr.get_avg_fps(),
         (vr[0].shape[1], vr[0].shape[0]),
     )
-
     roiValues: List[Tuple[int, int, int, int]] = []
-
     for i in range(len(vr)):
-        frame = vr[i].asnumpy()  # RGB
+        frame = vr[i].asnumpy()
         frame_bgr = cv.cvtColor(frame, cv.COLOR_RGB2BGR)
-
         results = detectFinger(frame_bgr, confidenceThreshold)
-        detectedFrame = results.render()[0]  # BGR image with boxes drawn
-
+        detectedFrame = results.render()[0]
         if len(results.xyxy[0]) > 0:
             for detection in results.xyxy[0]:
                 x1, y1, x2, y2 = map(int, detection[0:4])
                 centerX = int((x1 + x2) / 2)
                 centerY = int((y1 + y2) / 2)
-                roiWidth = int((x2 - x1))
-                roiHeight = int((y2 - y1))
+                roiWidth = int(x2 - x1)
+                roiHeight = int(y2 - y1)
                 roiPcrt = (
                     centerX - int(roiWidth / 2),
                     centerY - int(roiHeight / 2),
@@ -156,20 +143,18 @@ def processDetectFinger(
                     roiHeight,
                 )
                 roiValues.append(roiPcrt)
-
         writer.write(detectedFrame)
-
     writer.release()
     del vr
+    logger.info(f"Processing complete. Video saved as {outputVideo}")
 
-    print(f"Processing complete. Video saved as {outputVideo}")
-
-    roiDir = os.path.dirname(roiFile)
-    if roiDir and not os.path.exists(roiDir):
-        os.makedirs(roiDir)
-        print(f"Directory {roiDir} created.")
+    roiDirPath = Path(roiFile).parent
+    try:
+        roiDirPath.mkdir(parents=True, exist_ok=False)
+        logger.info(f"Directory {roiDirPath} created.")
+    except FileExistsError:
+        pass
 
     with open(roiFile, "w") as f:
-        for roi in roiValues:
-            f.write(f"{roi}\n")
-    print(f"ROI values saved in {roiFile}")
+        f.writelines(f"{roi}\n" for roi in roiValues)
+    logger.info(f"ROI values saved in {roiFile}")

@@ -6,9 +6,17 @@ import numpy as np
 import decord
 import glob
 import subprocess
+from typing import Optional
+from pathlib import Path
+from logConfig import setupLogger
+import shutil
 
 # NOTE: Type hints and docstrings may not be accurate as they were generated
 # through chatgpt.
+
+logger = setupLogger(
+    "loggingConfig.toml", "messages.log", "fileAndStdout", "DEBUG"
+)
 
 
 def openTXT(filePath: str) -> list:
@@ -122,7 +130,7 @@ def showROI(
     cap.release()
 
 
-def ensure_directories_exist() -> None:
+def ensureDirectoriesExist() -> None:
     """
     Create required working directories if they do not exist.
 
@@ -195,7 +203,7 @@ def transformVideoframe1010(
         del vr
 
 
-def _get_rotation_deg(cap: cv.VideoCapture) -> int:
+def getRotationDeg(cap: cv.VideoCapture) -> int:
     """
     Extract rotation metadata from an OpenCV VideoCapture, if available.
 
@@ -255,7 +263,7 @@ def transformVideoframe1010_opencv(
         fps = 25.0
     in_w = int(cap.get(cv.CAP_PROP_FRAME_WIDTH))
     in_h = int(cap.get(cv.CAP_PROP_FRAME_HEIGHT))
-    rot = _get_rotation_deg(cap)
+    rot = getRotationDeg(cap)
     rot_w, rot_h = (in_h, in_w) if rot in (90, 270) else (in_w, in_h)
     out_w = max(1, int(round(rot_w * scale_factor)))
     out_h = max(1, int(round(rot_h * scale_factor)))
@@ -287,7 +295,7 @@ def transformVideoframe1010_opencv(
     out.release()
 
 
-def get_latest_video(
+def getLatestVideo(
     folder_path: str,
     extensions: tuple[str, ...] = ("mp4", "avi", "mov", "mkv"),
 ) -> str:
@@ -319,12 +327,14 @@ def get_latest_video(
             f"No video was found in {folder_path} with the extensions {extensions}"
         )
     latest_video = max(video_files, key=os.path.getmtime)
+    logger.info(f"Using most recent video: {latest_video}")
     return latest_video
 
 
 def transformVideoframe1010_ffmpeg(
     inputName: str, outputName: str, numberFrames: int, scale_factor: float
 ) -> None:
+    # {{{
     """
     Downsample and rescale a video using ffmpeg via a subprocess call.
 
@@ -350,11 +360,13 @@ def transformVideoframe1010_ffmpeg(
     """
     cmd = [
         "ffmpeg",
+        "-v",
+        "quiet",  # suppress all output
         "-i",
         inputName,
         "-vf",
-        f"select=not(mod(n\\,{numberFrames})), scale=iw*{scale_factor}:ih*{scale_factor}",
-        "-vsync",
+        f"select=not(mod(n\\,{numberFrames})),scale=iw*{scale_factor}:ih*{scale_factor}:in_range=pc:out_range=tv,format=yuv420p",
+        "-fps_mode",
         "vfr",
         "-c:v",
         "libx264",
@@ -372,3 +384,60 @@ def transformVideoframe1010_ffmpeg(
         print(f"❌ ffmpeg package not found:: {e}")
     except subprocess.CalledProcessError as e:
         print(f"❌ ffmpeg package not found: {e}")
+
+
+# }}}
+
+
+def checkFFmpegAvailable(ffmpeg_path: Optional[str] = None) -> bool:
+    # {{{
+    # {{{
+    """
+    Check if ffmpeg is available and can be executed.
+
+    Parameters
+    ----------
+    ffmpeg_path : str, optional
+        Explicit path to ffmpeg binary. If not given, system PATH is searched.
+
+    Returns
+    -------
+    bool
+        True if ffmpeg is available and executable, False otherwise.
+    """
+    # }}}
+    exe = None
+
+    if ffmpeg_path:
+        # Accept Path objects or strings
+        candidate = Path(ffmpeg_path).expanduser().resolve()
+        if candidate.exists():
+            exe = str(candidate)
+        else:
+            logger.warning(f"Path {candidate} does not exist")
+    if exe is None:
+        exe = shutil.which("ffmpeg")
+
+    if exe is None:
+        logger.error(
+            "FFMPEG is not in PATH and an alternative path was not provided"
+        )
+        return False
+    else:
+        logger.info(f"Found FFMPEG executable in {exe}")
+
+    try:
+        subprocess.run(
+            [exe, "-version"],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=True,
+        )
+        logger.info(f"Successfully executed {exe}")
+        return True
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        logger.error(f"Cound not execute {exe}")
+        return False
+
+
+# }}}

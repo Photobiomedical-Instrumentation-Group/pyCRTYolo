@@ -1,0 +1,100 @@
+[2025-09-11T14:01:36+0300] [WARNING] Path /home/eduardo/Code/Python/pyCRTYolo/penis does not exist
+[2025-09-11T14:02:45+0300] [WARNING] Path /home/eduardo/Code/Python/pyCRTYolo/penis does not exist
+[2025-09-11T14:02:45+0300] [INFO] Found FFMPEG executable in /usr/bin/ffmpeg
+[2025-09-11T14:03:14+0300] [WARNING] Path /home/eduardo/Code/Python/pyCRTYolo/penis does not exist
+[2025-09-11T14:03:14+0300] [INFO] Found FFMPEG executable in /usr/bin/ffmpeg
+[2025-09-11T14:03:14+0300] [INFO] Successfully executed /usr/bin/ffmpeg
+[2025-09-11T14:04:18+0300] [WARNING] Path /home/eduardo/Code/Python/pyCRTYolo/penis does not exist
+[2025-09-11T14:04:18+0300] [INFO] Found FFMPEG executable in /usr/bin/ffmpeg
+[2025-09-11T14:04:18+0300] [INFO] Successfully executed /usr/bin/ffmpeg
+[2025-09-11T14:05:35+0300] [WARNING] Path /home/eduardo/Code/Python/pyCRTYolo/penis does not exist
+[2025-09-11T14:05:35+0300] [INFO] Found FFMPEG executable in /usr/bin/ffmpeg
+[2025-09-11T14:05:35+0300] [INFO] Successfully executed /usr/bin/ffmpeg
+[2025-09-11T14:06:06+0300] [WARNING] Path /home/eduardo/Code/Python/pyCRTYolo/penis does not exist
+[2025-09-11T14:06:06+0300] [INFO] Found FFMPEG executable in /usr/bin/ffmpeg
+[2025-09-11T14:06:06+0300] [INFO] Successfully executed /usr/bin/ffmpeg
+[2025-09-11T14:18:26+0300] [WARNING] Path /home/eduardo/Code/Python/pyCRTYolo/penis does not exist
+[2025-09-11T14:18:26+0300] [INFO] Found FFMPEG executable in /usr/bin/ffmpeg
+[2025-09-11T14:18:26+0300] [INFO] Successfully executed /usr/bin/ffmpeg
+[2025-09-11T14:37:13+0300] [WARNING] Path /home/eduardo/Code/Python/pyCRTYolo/penis does not exist
+[2025-09-11T14:37:13+0300] [INFO] Found FFMPEG executable in /usr/bin/ffmpeg
+[2025-09-11T14:37:13+0300] [INFO] Successfully executed /usr/bin/ffmpeg
+[2025-09-11T14:38:46+0300] [INFO] Using most recent video: Videos/v1.mp4
+[2025-09-11T14:38:50+0300] [INFO] Processing time for transformVideoframe1010_ffmpeg: 4.56 seconds
+[2025-09-11T14:38:54+0300] [INFO] Processing time for processDetectFinger: 3.39 seconds
+[2025-09-11T14:38:54+0300] [INFO] Processing time for processLucasKanade: 0.27 seconds
+[2025-09-11T14:38:59+0300] [INFO] Processing time for validateROI: 4.68 seconds
+[2025-09-11T14:39:04+0300] [INFO] Processing time for fromVideoFile: 4.85 seconds
+[2025-09-11T14:43:10+0300] [INFO] Using most recent video: Videos/v1.mp4
+[2025-09-11T14:43:15+0300] [INFO] Processing time for transformVideoframe1010_ffmpeg: 4.54 seconds
+[2025-09-11T14:43:18+0300] [INFO] Processing time for processDetectFinger: 3.34 seconds
+[2025-09-11T14:43:30+0300] [INFO] Processing time for processLucasKanade: 12.02 seconds
+[2025-09-11T14:43:33+0300] [INFO] Processing time for validateROI: 3.08 seconds
+[2025-09-11T14:43:38+0300] [INFO] Processing time for fromVideoFile: 4.81 seconds
+[2025-09-11T14:44:00+0300] [INFO] Processing time for transformVideoframe1010_ffmpeg: 7.43 seconds
+[2025-09-11T14:44:07+0300] [INFO] Processing time for processDetectFinger: 6.44 seconds
+[2025-09-11T14:44:18+0300] [INFO] Processing time for processLucasKanade: 11.83 seconds
+[2025-09-11T14:44:21+0300] [INFO] Processing time for validateROI: 2.67 seconds
+[2025-09-11T14:44:29+0300] [INFO] Processing time for fromVideoFile: 7.78 seconds
+[2025-09-11T14:51:16+0300] [INFO] Processing time for transformVideoframe1010_ffmpeg: 7.40 seconds
+[2025-09-11T14:51:23+0300] [INFO] Processing time for processDetectFinger: 6.35 seconds
+[2025-09-11T14:51:23+0300] [INFO] Processing time for processLucasKanade: 0.39 seconds
+[2025-09-11T14:51:27+0300] [INFO] Processing time for validateROI: 3.69 seconds
+[2025-09-11T14:51:34+0300] [INFO] Processing time for fromVideoFile: 7.65 seconds
+[2025-09-11T14:54:35+0300] [INFO] Processing time for transformVideoframe1010_ffmpeg: 7.42 seconds
+[2025-09-11T14:54:41+0300] [INFO] Processing time for processDetectFinger: 6.19 seconds
+[2025-09-11T14:54:42+0300] [INFO] Processing time for processLucasKanade: 0.39 seconds
+[2025-09-11T14:54:46+0300] [INFO] Processing time for validateROI: 4.51 seconds
+[2025-09-11T14:54:54+0300] [INFO] Processing time for fromVideoFile: 7.68 seconds
+[2025-09-11T14:55:26+0300] [INFO] Found FFMPEG executable in /usr/bin/ffmpeg
+[2025-09-11T14:55:26+0300] [INFO] Successfully executed /usr/bin/ffmpeg
+[2025-09-11T14:55:33+0300] [INFO] Processing time for transformVideoframe1010_ffmpeg: 7.40 seconds
+[2025-09-11T14:55:39+0300] [INFO] Processing time for processDetectFinger: 6.29 seconds
+[2025-09-11T14:55:40+0300] [INFO] Processing time for processLucasKanade: 0.40 seconds
+[2025-09-11T14:55:44+0300] [INFO] Processing time for validateROI: 4.31 seconds
+[2025-09-11T14:55:52+0300] [INFO] Processing time for fromVideoFile: 7.69 seconds
+[2025-09-11T14:56:19+0300] [INFO] Processing time for transformVideoframe1010_opencv: 7.60 seconds
+[2025-09-11T14:56:25+0300] [INFO] Processing time for processDetectFinger: 6.43 seconds
+[2025-09-11T14:56:25+0300] [INFO] Processing time for processLucasKanade: 0.36 seconds
+[2025-09-11T14:56:42+0300] [INFO] Processing time for validateROI: 16.59 seconds
+[2025-09-11T14:56:50+0300] [INFO] Processing time for fromVideoFile: 7.87 seconds
+[2025-09-12T00:02:20+0300] [INFO] Using most recent video: Videos/v1.mp4
+[2025-09-12T00:02:25+0300] [INFO] Processing time for transformVideoframe1010_opencv: 4.82 seconds
+[2025-09-12T00:02:28+0300] [INFO] Processing time for processDetectFinger: 3.37 seconds
+[2025-09-12T00:02:28+0300] [INFO] Processing time for processLucasKanade: 0.24 seconds
+[2025-09-12T00:02:32+0300] [INFO] Processing time for validateROI: 3.58 seconds
+[2025-09-12T00:02:38+0300] [INFO] Processing time for fromVideoFile: 5.65 seconds
+[2025-09-12T00:02:41+0300] [INFO] Pipeline finished:
+[2025-09-12T00:24:00+0300] [INFO] Using most recent video: Videos/v1.mp4
+[2025-09-12T00:24:04+0300] [INFO] Processing time for transformVideoframe1010_opencv: 4.66 seconds
+[2025-09-12T00:24:08+0300] [INFO] Processing complete. Video saved as VideosYoloDetect/v1.mp4_Yolo.mp4
+[2025-09-12T00:24:08+0300] [INFO] ROI values saved in SaveRois/v1.mp4.txt
+[2025-09-12T00:24:08+0300] [INFO] Processing time for processDetectFinger: 3.28 seconds
+[2025-09-12T00:24:08+0300] [INFO] Processing time for processLucasKanade: 0.21 seconds
+[2025-09-12T00:24:12+0300] [INFO] Processing time for validateROI: 3.82 seconds
+[2025-09-12T00:24:17+0300] [INFO] Processing time for fromVideoFile: 5.46 seconds
+[2025-09-12T00:24:21+0300] [INFO] Pipeline finished:
+[2025-09-12T00:25:39+0300] [INFO] Using most recent video: Videos/v1.mp4
+[2025-09-12T00:25:43+0300] [DEBUG] Processing time for transformVideoframe1010_opencv: 4.63 seconds
+[2025-09-12T00:25:47+0300] [INFO] Processing complete. Video saved as VideosYoloDetect/v1.mp4_Yolo.mp4
+[2025-09-12T00:25:47+0300] [INFO] ROI values saved in SaveRois/v1.mp4.txt
+[2025-09-12T00:25:47+0300] [DEBUG] Processing time for processDetectFinger: 3.23 seconds
+[2025-09-12T00:25:47+0300] [DEBUG] Processing time for processLucasKanade: 0.21 seconds
+[2025-09-12T00:25:50+0300] [DEBUG] Processing time for validateROI: 3.35 seconds
+[2025-09-12T00:25:56+0300] [DEBUG] Processing time for fromVideoFile: 5.40 seconds
+[2025-09-12T00:25:58+0300] [INFO] Pipeline finished:
+[2025-09-12T00:45:34+0300] [INFO] Using most recent video: Videos/v1.mp4
+[2025-09-12T00:45:42+0300] [INFO] Processing complete. Video saved as VideosYoloDetect/v1.mp4_Yolo.mp4
+[2025-09-12T00:45:42+0300] [INFO] ROI values saved in SaveRois/v1.mp4.txt
+[2025-09-12T00:45:57+0300] [INFO] Pipeline finished:
+[2025-09-12T10:38:23+0300] [INFO] Processing complete. Video saved as VideosYoloDetect/video.mp4_Yolo.mp4
+[2025-09-12T10:38:23+0300] [INFO] ROI values saved in SaveRois/video.mp4.txt
+[2025-09-12T10:38:39+0300] [INFO] Pipeline finished:
+[2025-09-12T10:39:44+0300] [DEBUG] Processing time for transformVideoframe1010_opencv: 7.43 seconds
+[2025-09-12T10:39:50+0300] [INFO] Processing complete. Video saved as VideosYoloDetect/video.mp4_Yolo.mp4
+[2025-09-12T10:39:50+0300] [INFO] ROI values saved in SaveRois/video.mp4.txt
+[2025-09-12T10:39:50+0300] [DEBUG] Processing time for processDetectFinger: 6.24 seconds
+[2025-09-12T10:39:50+0300] [DEBUG] Processing time for processLucasKanade: 0.36 seconds
+[2025-09-12T10:39:52+0300] [DEBUG] Processing time for validateROI: 2.25 seconds
+[2025-09-12T10:40:00+0300] [DEBUG] Processing time for fromVideoFile: 7.63 seconds
+[2025-09-12T10:40:03+0300] [INFO] Pipeline finished:

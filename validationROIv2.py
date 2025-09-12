@@ -6,16 +6,13 @@ import decord
 import numpy as np
 from typing import Optional, List, Tuple
 
-# NOTE: Type hints and docstrings may not be accurate as they were generated
-# through chatgpt.
-
 
 class ROIValidator:
     def __init__(
         self,
-        video_path: str,
+        videoPath: str,
         rois: List[Tuple[int, int, int, int]],
-        significant_frame: int,
+        significantFrame: int,
     ) -> None:
         """
         Initialize the ROI validation UI for a given video and candidate ROIs.
@@ -36,14 +33,14 @@ class ROIValidator:
         self.root = tk.Tk()
         self.root.title("ROI Validation Tool")
         self.root.geometry("1200x800")
-        self.video_path = video_path
+        self.video_path = videoPath
         self.rois = rois
-        self.significant_frame = significant_frame
+        self.significant_frame = significantFrame
         self.current_roi_idx = 0
-        self.create_widgets()
-        self.update_display()
+        self.createWidgets()
+        self.updateDisplay()
 
-    def create_widgets(self) -> None:
+    def createWidgets(self) -> None:
         """
         Build and lay out Tkinter widgets for the validation UI.
 
@@ -64,7 +61,7 @@ class ROIValidator:
         self.btn_prev = ttk.Button(
             control_frame,
             text="← Previous",
-            command=self.prev_roi,
+            command=self.prevRoi,
             style="TButton",
             state=tk.DISABLED,
         )
@@ -72,21 +69,21 @@ class ROIValidator:
         self.btn_accept = ttk.Button(
             control_frame,
             text="Accept ROI ✓",
-            command=self.accept_roi,
+            command=self.acceptRoi,
             style="Success.TButton",
         )
         self.btn_accept.pack(side=tk.LEFT, padx=10)
         self.btn_reject = ttk.Button(
             control_frame,
             text="Reject ✗",
-            command=self.reject_roi,
+            command=self.rejectRoi,
             style="Danger.TButton",
         )
         self.btn_reject.pack(side=tk.LEFT, padx=10)
         self.btn_next = ttk.Button(
             control_frame,
             text="Next ROI →",
-            command=self.next_roi,
+            command=self.nextRoi,
             style="TButton",
         )
         self.btn_next.pack(side=tk.RIGHT, padx=10)
@@ -101,7 +98,7 @@ class ROIValidator:
             "Danger.TButton", foreground="red", font=("Helvetica", 16, "bold")
         )
 
-    def load_images(self) -> Tuple[np.ndarray, np.ndarray]:
+    def loadImages(self) -> Tuple[np.ndarray, np.ndarray]:
         """
         Load the significant frame and crop the current ROI for display.
 
@@ -111,26 +108,26 @@ class ROIValidator:
             The full frame with the ROI rectangle drawn, and the cropped ROI image.
         """
 
-        def reduce_roi_centered(x, y, w, h, reduction_factor=0.8):
+        def reduceRoiCentered(x, y, w, h, reductionFactor=0.8):
             cx = x + w // 2
             cy = y + h // 2
-            new_w = int(w * reduction_factor)
-            new_h = int(h * reduction_factor)
+            new_w = int(w * reductionFactor)
+            new_h = int(h * reductionFactor)
             new_x = cx - new_w // 2
             new_y = cy - new_h // 2
             return (new_x, new_y, new_w, new_h)
 
         vr = decord.VideoReader(self.video_path)
         frame = vr[self.significant_frame].asnumpy()
-        x, y, w, h = self.current_roi
-        x, y, w, h = reduce_roi_centered(x, y, w, h, reduction_factor=0.8)
+        x, y, w, h = self.currentRoi
+        x, y, w, h = reduceRoiCentered(x, y, w, h, reductionFactor=0.8)
         frame_with_roi = cv2.rectangle(
             frame.copy(), (x, y), (x + w, y + h), (0, 255, 0), 3
         )
         roi_image = frame[y : y + h, x : x + w]
         return (frame_with_roi, roi_image)
 
-    def update_display(self) -> None:
+    def updateDisplay(self) -> None:
         """
         Refresh the UI with the current ROI images and update button states.
 
@@ -138,7 +135,7 @@ class ROIValidator:
         -------
         None
         """
-        original_img, roi_img = self.load_images()
+        original_img, roi_img = self.loadImages()
         original_img = cv2.resize(original_img, (800, 600))
         roi_img = (
             cv2.resize(roi_img, (600, 600))
@@ -159,7 +156,7 @@ class ROIValidator:
         )
 
     @property
-    def current_roi(self) -> Tuple[int, int, int, int]:
+    def currentRoi(self) -> Tuple[int, int, int, int]:
         """
         Current ROI rectangle.
 
@@ -170,7 +167,7 @@ class ROIValidator:
         """
         return self.rois[self.current_roi_idx]
 
-    def prev_roi(self) -> None:
+    def prevRoi(self) -> None:
         """
         Select the previous ROI and refresh the display, if available.
 
@@ -180,9 +177,9 @@ class ROIValidator:
         """
         if self.current_roi_idx > 0:
             self.current_roi_idx -= 1
-            self.update_display()
+            self.updateDisplay()
 
-    def next_roi(self) -> None:
+    def nextRoi(self) -> None:
         """
         Select the next ROI and refresh the display, if available.
 
@@ -192,9 +189,9 @@ class ROIValidator:
         """
         if self.current_roi_idx < len(self.rois) - 1:
             self.current_roi_idx += 1
-            self.update_display()
+            self.updateDisplay()
 
-    def accept_roi(self) -> None:
+    def acceptRoi(self) -> None:
         """
         Accept the current ROI and close the UI.
 
@@ -207,10 +204,10 @@ class ROIValidator:
         -------
         None
         """
-        self.selected_roi = self.current_roi
+        self.selected_roi = self.currentRoi
         self.root.destroy()
 
-    def reject_roi(self) -> None:
+    def rejectRoi(self) -> None:
         """
         Reject the current ROI, remove it from the list, and refresh the
         display.
@@ -222,7 +219,7 @@ class ROIValidator:
         self.rois.pop(self.current_roi_idx)
         if self.current_roi_idx >= len(self.rois):
             self.current_roi_idx = len(self.rois) - 1
-        self.update_display()
+        self.updateDisplay()
 
     def run(self) -> Optional[Tuple[int, int, int, int]]:
         """
@@ -238,11 +235,11 @@ class ROIValidator:
 
 
 def validateROI(
-    video_name: str,
-    video_path: str,
+    videoName: str,
+    videoPath: str,
     rois: List[Tuple[int, int, int, int]],
-    significant_frame: int,
-    scale_factor: float,
+    significantFrame: int,
+    scaleFactor: float,
 ) -> Optional[Tuple[int, int, int, int]]:
     """
     Validate candidate ROIs on the original-resolution video using a UI.
@@ -274,17 +271,17 @@ def validateROI(
     """
     original_rois = [
         (
-            int(x / scale_factor),
-            int(y / scale_factor),
-            int(w / scale_factor),
-            int(h / scale_factor),
+            int(x / scaleFactor),
+            int(y / scaleFactor),
+            int(w / scaleFactor),
+            int(h / scaleFactor),
         )
         for x, y, w, h in rois
     ]
-    validator = ROIValidator(video_path, original_rois, significant_frame)
+    validator = ROIValidator(videoPath, original_rois, significantFrame)
     selected_roi = validator.run()
     if selected_roi:
-        with open(f"SaveRois/{video_name}_validated.txt", "w") as f:
+        with open(f"SaveRois/{videoName}_validated.txt", "w") as f:
             f.write(str(selected_roi))
         return selected_roi
     print("No valid ROI selected.")
